@@ -34,7 +34,7 @@ If the user has a failed session but no evidence yet, load `steel-session-debugg
 4. Add realistic pacing and lower concurrency.
 5. Add Steel-managed proxies only when feature access supports them, or BYOP when the user supplies a proxy.
 6. Add CAPTCHA solving when feature access supports it and the target flow allows it.
-7. Tune stealth config only with clear justification.
+7. Tune `stealth` settings only with clear justification. Replace the deprecated `stealthConfig`.
 8. Verify by rerunning the smallest failing step.
 
 ## Feature Check

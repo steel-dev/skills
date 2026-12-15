@@ -21,12 +21,14 @@ const session = await client.sessions.create({
 
 ## Manual Mode
 
-Use manual mode when the workflow needs to inspect status and trigger a specific task:
+Use manual mode when the workflow needs to inspect status and trigger a specific task.
+`stealth: { autoCaptchaSolving: false }` keeps the Stealth browser and turns off only
+automatic solving. Don't use the deprecated `stealthConfig`: it keeps the standard browser.
 
 ```ts
 const session = await client.sessions.create({
   solveCaptcha: true,
-  stealthConfig: { autoCaptchaSolving: false },
+  stealth: { autoCaptchaSolving: false },
 });
 
 const states = await client.sessions.captchas.status(session.id);

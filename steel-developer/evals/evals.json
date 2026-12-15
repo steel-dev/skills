@@ -80,7 +80,7 @@
         "Includes curl -sSfL https://api.steel.dev/v1/details with steel-api-key header or equivalent plan check",
         "Does not silently enable CAPTCHA solving on Hobby plans",
         "Uses solveCaptcha true or solve_captcha=True only after plan gating",
-        "Sets stealthConfig.autoCaptchaSolving to false or explains the manual-solving configuration",
+        "Sets stealth: { autoCaptchaSolving: false } (not the deprecated stealthConfig) or explains the manual-solving configuration",
         "Uses client.sessions.captchas.status(session.id)",
         "Shows targeted manual solve with taskId and handles failed statuses/timeouts"
       ]

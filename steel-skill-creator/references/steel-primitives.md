@@ -6,7 +6,8 @@ Use this decision tree when authoring the generated skill's session-creation ste
 
 | Signal | Steel primitive | Plan |
 |---|---|---|
-| Target domain is on the known-bot-heavy list (see below) | `--stealth` / `use_proxy: true` (default on) | Paid |
+| Target domain is on the known-bot-heavy list (see below) | `--stealth` | All plans (Launch: verified account) |
+| Target domain is on the known-bot-heavy list (see below) | `use_proxy: true` (default on) | Paid |
 | Password input on a login form | Credentials vault | All tiers |
 | Site requires persistent logged-in state across sessions | Profile | All tiers |
 | URL contains `chal_t=`, redirect to `/sorry/`, or your trace #1 needed `--stealth` to complete | `use_proxy: true` | Paid |
@@ -83,7 +84,7 @@ When any of these are true, the generated skill's session-start step should look
 steel browser start --session "$SESSION" --stealth --session-timeout 600000
 ```
 
-`--stealth` routes through Steel's residential proxy pool and enables anti-detection by default.
+`--stealth` asks for the Stealth browser, with human-like input and automatic CAPTCHA solving. It adds no proxy: add `--use-proxy` for a Steel residential proxy.
 
 Optionally pin a region if the trace showed geo-sensitive content (a country-specific TLD, a localized currency that doesn't match the user's clearnet location):
 ```bash
@@ -97,7 +98,7 @@ steel browser start --session "$SESSION" --stealth --region iad   # or lax
 
 If the installed steel CLI doesn't accept those flags, the generated skill body should reach for the SDK equivalent and note the fallback.
 
-**Cost note for the generated SKILL.md:** Mention that stealth/proxy is a paid Steel feature so the user isn't surprised by billing. On the Launch plan it also needs a verified account. A Steel proxy is refused with `deposit_required`; `--stealth` alone starts without CAPTCHA solving and the CLI prints a note. In either case the generated skill should tell the user to verify once at https://app.steel.dev/overview?open=verify-account ($10 of credits, kept in the balance) rather than quietly going on without it. One line is enough; don't lecture.
+**Cost note for the generated SKILL.md:** Mention that a Steel proxy is a paid feature so the user isn't surprised by billing. The Stealth browser costs nothing extra. On the Launch plan both need a verified account. A Steel proxy is refused with `deposit_required`; `--stealth` on an unverified account starts without the Stealth browser and CAPTCHA solving, and the CLI prints a note. In either case the generated skill should tell the user to verify once at https://app.steel.dev/overview?open=verify-account ($10 of credits, kept in the balance) rather than quietly going on without it. One line is enough; don't lecture.
 
 ## CAPTCHA solving
 

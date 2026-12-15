@@ -1,6 +1,6 @@
 # Feature Access
 
-Check plan access before enabling Steel-managed proxies or CAPTCHA solving.
+Check plan access before enabling the Stealth browser, Steel-managed proxies or CAPTCHA solving.
 
 ```bash
 curl -sSfL "https://api.steel.dev/v1/details" \
@@ -16,14 +16,15 @@ curl -sSfL "https://api.steel.dev/v1/details" \
 
 ## Launch: Verified Account
 
-On the Launch plan, CAPTCHA solving and Steel proxies need a verified account.
-Until then, session creation with either is refused with `403` and
-`code: "deposit_required"`.
+On the Launch plan, the Stealth browser, CAPTCHA solving and Steel proxies need a
+verified account. Until then, session creation is refused with `403`:
+`code: "stealth_browser_locked"` for `stealth: true`, and `code: "deposit_required"`
+for CAPTCHA solving or a Steel proxy. Scale and Enterprise include them.
 
 - Tell the user; don't drop the feature silently. For example: "Tell your user:
   verify your Steel account once at https://app.steel.dev/overview?open=verify-account
   by adding $10 of credits. The credits stay in your balance for sessions, and
-  CAPTCHA solving and Steel proxies stay on."
+  the Stealth browser, CAPTCHA solving and Steel proxies stay on."
 - If you continue without the feature, say so in your reply with the same link.
   Sites with bot protection may block the session without it.
 
